@@ -41,6 +41,7 @@
   "boxOfficePrice": "22€",
   "ticketUrl": "",
   "status": "Tickets im Vorverkauf bei der Buchhandlung Schepers sowie an der Abendkasse erhältlich.",
+  "soldOut": true,
   "eventUrl": ""
 }
 ,
