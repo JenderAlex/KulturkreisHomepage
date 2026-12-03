@@ -154,3 +154,8 @@ noscript .event-message { margin-top: 1rem; }
   html { scroll-behavior: auto; }
   .button, .board-card { transition: none; }
 }
+
+.form-note { margin-top: 1rem; color: var(--muted); font-size: .9rem; }
+.girocode { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin: 1.5rem 0; }
+.girocode img { flex-shrink: 0; padding: .5rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); }
+.girocode figcaption { max-width: 22rem; color: var(--muted); font-size: .9rem; }
