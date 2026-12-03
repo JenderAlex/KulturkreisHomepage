@@ -84,7 +84,7 @@ Offizielle Details: [GitHub Pages: custom domains](https://docs.github.com/en/pa
 
 ## Mitgliedsunterlagen und Spenden-GiroCode
 
-Die PDFs in `dokumente/` (Beitrittserklärung, SEPA-Lastschriftmandat) und der
+Die PDFs in `dokumente/` (Beitrittserklärung mit SEPA-Lastschriftmandat) und der
 QR-Code `images/girocode-spende.svg` werden mit `tools/build_member_docs.py`
 erzeugt. Vereinsangaben (z. B. Gläubiger-ID, Beiträge, Spendenkonto) stehen oben
 im Skript. Nach einer Änderung neu erzeugen mit:
