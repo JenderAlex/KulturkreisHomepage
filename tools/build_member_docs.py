@@ -5,7 +5,6 @@ Aufruf (aus dem Hauptordner des Repos):
 
 Erzeugt:
     dokumente/beitrittserklaerung.pdf   Beitrittserklärung + SEPA-Mandat (2 Seiten)
-    dokumente/sepa-lastschriftmandat.pdf  nur das SEPA-Mandat (1 Seite)
     images/girocode-spende.svg          QR-Code für Spenden-Überweisungen
 
 Benötigt nur reportlab (pip install reportlab).
@@ -253,13 +252,6 @@ def build_pdfs():
     c.setAuthor(VEREIN)
     page_beitritt(c)
     c.showPage()
-    page_sepa(c)
-    c.showPage()
-    c.save()
-
-    c = canvas.Canvas(str(out / "sepa-lastschriftmandat.pdf"), pagesize=A4)
-    c.setTitle(f"SEPA-Lastschriftmandat – {VEREIN}")
-    c.setAuthor(VEREIN)
     page_sepa(c)
     c.showPage()
     c.save()
