@@ -14,7 +14,7 @@ Anschließend <http://localhost:8000> öffnen. Ein HTTP-Server ist erforderlich,
 
 ## Veranstaltungen und EVENTIM.Light
 
-Veranstaltungen zentral in [`events.json`](events.json) als JSON-Array pflegen. Unterstützte Felder:
+Veranstaltungen zentral in [`events.json`](events.json) als JSON-Array pflegen. Vergangene Veranstaltungen werden ab dem Folgetag automatisch ausgeblendet (deutsche Zeit) und die Liste wird nach Datum sortiert; alte Einträge müssen also nicht gelöscht werden. Unterstützte Felder:
 
 | Feld | Zweck |
 | --- | --- |
@@ -29,7 +29,9 @@ Veranstaltungen zentral in [`events.json`](events.json) als JSON-Array pflegen. 
 | `ticketUrl` | Verifizierte HTTPS-URL zum EVENTIM.Light-Shop oder zum konkreten Event |
 | `presalePrice` | Optionaler Vorverkaufspreis in Euro, als Zahl (z. B. `15` oder `12.5`, wird als „15,00 €“ angezeigt) oder als Text (z. B. `"ermäßigt 10 €"`) |
 | `boxOfficePrice` | Optionaler Preis an der Abendkasse, gleiches Format wie `presalePrice`. Leere oder fehlende Preise werden nicht angezeigt |
-| `status` | Optionaler, manuell gepflegter Status, z. B. „Ausverkauft“ oder „Abgesagt“ |
+| `status` | Optionaler, manuell gepflegter Hinweis, z. B. zum Vorverkauf oder „Abgesagt“ |
+| `soldOut` | `true` kennzeichnet die Veranstaltung als ausverkauft: rotes „Ausverkauft“-Banner, Preise und Ticketbutton werden ausgeblendet |
+| `soldOutNote` | Optionaler Text bei ausverkauften Veranstaltungen, z. B. „Restkarten eventuell an der Abendkasse“ |
 
 Beispiel für einen **zu ersetzenden Datensatz** (keine echten Veranstaltungsdaten oder Ticketadresse):
 

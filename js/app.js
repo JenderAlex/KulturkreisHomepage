@@ -31,7 +31,7 @@ function validTicketUrl(ticketUrl) {
 }
 
 function formatDate(date, time) {
-  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return "";
+  if (!isValidDateString(date)) return "";
   const parsedDate = new Date(`${date}T00:00:00Z`);
   if (Number.isNaN(parsedDate.valueOf()) || parsedDate.toISOString().slice(0, 10) !== date) return "";
 
@@ -44,6 +44,33 @@ function formatDate(date, time) {
   return typeof time === "string" && time.trim()
     ? `${formattedDate} · ${time.trim()}`
     : formattedDate;
+}
+
+// Heutiges Datum in deutscher Zeit als YYYY-MM-DD
+function todayInGermany() {
+  return new Intl.DateTimeFormat("en-CA", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: "Europe/Berlin",
+  }).format(new Date());
+}
+
+function isValidDateString(date) {
+  return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date);
+}
+
+// Eine Veranstaltung bleibt bis zum Ende ihres Tages sichtbar.
+// Einträge ohne gültiges Datum werden weiterhin angezeigt.
+function isUpcoming(event, today) {
+  if (!event || !isValidDateString(event.date)) return true;
+  return event.date >= today;
+}
+
+function compareByDate(a, b) {
+  const dateA = isValidDateString(a?.date) ? `${a.date} ${a.time || ""}` : "9999";
+  const dateB = isValidDateString(b?.date) ? `${b.date} ${b.time || ""}` : "9999";
+  return dateA.localeCompare(dateB);
 }
 
 const priceFormatter = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
@@ -78,8 +105,9 @@ function renderEvent(event) {
     return null;
   }
 
+  const soldOut = event.soldOut === true;
   const card = document.createElement("article");
-  card.className = "event-card";
+  card.className = soldOut ? "event-card event-card--soldout" : "event-card";
 
   if (typeof event.category === "string" && event.category.trim()) {
     addText(card, "p", "event-card__category", event.category.trim());
@@ -101,11 +129,17 @@ function renderEvent(event) {
     addText(card, "p", "event-card__description", event.description.trim());
   }
 
-  if (typeof event.status === "string" && event.status.trim()) {
-    addText(card, "p", "event-card__status", event.status.trim());
+  if (soldOut) {
+    const note = typeof event.soldOutNote === "string" && event.soldOutNote.trim()
+      ? event.soldOutNote.trim()
+      : "Diese Veranstaltung ist leider ausverkauft.";
+    addText(card, "p", "event-card__status event-card__status--soldout", note);
+  } else {
+    if (typeof event.status === "string" && event.status.trim()) {
+      addText(card, "p", "event-card__status", event.status.trim());
+    }
+    renderPrices(card, event);
   }
-
-  renderPrices(card, event);
 
   const imageUrl = validEventImage(event.image);
   if (imageUrl) {
@@ -127,7 +161,16 @@ function renderEvent(event) {
     card.prepend(frame);
   }
 
-  const ticketUrl = validTicketUrl(event.ticketUrl);
+  if (soldOut) {
+    const badge = document.createElement("p");
+    badge.className = "event-card__soldout-badge";
+    badge.textContent = "Ausverkauft";
+    const frame = card.querySelector(".event-card__media");
+    if (frame) frame.append(badge);
+    else card.prepend(badge);
+  }
+
+  const ticketUrl = soldOut ? null : validTicketUrl(event.ticketUrl);
   if (ticketUrl) {
     const ticketLink = document.createElement("a");
     ticketLink.className = "button button--ticket";
@@ -150,7 +193,12 @@ async function loadEvents() {
     if (!Array.isArray(events)) throw new Error("Ungültiges Veranstaltungsformat.");
 
     eventList.replaceChildren();
-    const cards = events.map(renderEvent).filter(Boolean);
+    const today = todayInGermany();
+    const cards = events
+      .filter((event) => isUpcoming(event, today))
+      .sort(compareByDate)
+      .map(renderEvent)
+      .filter(Boolean);
     if (cards.length) {
       eventList.append(...cards);
     } else {
@@ -158,7 +206,7 @@ async function loadEvents() {
         eventList,
         "p",
         "event-message",
-        "Veranstaltungsinformationen werden ergänzt. Schauen Sie bald wieder vorbei.",
+        "Aktuell sind keine Veranstaltungen geplant. Neue Termine folgen – schauen Sie bald wieder vorbei.",
       );
     }
   } catch {
