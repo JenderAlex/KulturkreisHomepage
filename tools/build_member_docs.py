@@ -33,7 +33,7 @@ TELEFON = "04491 928916"
 # Gläubiger-Identifikationsnummer des Vereins (Format: DE98ZZZ09999999999).
 # Solange leer, steht im Mandat, dass sie mit der Aufnahmebestätigung
 # mitgeteilt wird.
-GLAEUBIGER_ID = ""
+GLAEUBIGER_ID = "DE73ZZZ00000186544"
 
 BEITRAG_EINZEL = "30 €"
 BEITRAG_FAMILIE = "40 €"
