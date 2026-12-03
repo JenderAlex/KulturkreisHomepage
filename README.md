@@ -81,3 +81,13 @@ Offizielle Details: [GitHub Pages: custom domains](https://docs.github.com/en/pa
 - Verifizierte EVENTIM.Light-Shop- oder Event-URLs sowie rechtmäßig verwendbare Bilder eintragen.
 - Die endgültige Domain in GitHub Pages einrichten und die STRATO-DNS-Ziele anhand der GitHub-Anleitung kontrollieren.
 - Rechtliche Angaben wie Impressum und Datenschutzhinweise prüfen und bereitstellen.
+
+## Mitgliedsunterlagen und Spenden-GiroCode
+
+Die PDFs in `dokumente/` (Beitrittserklärung, SEPA-Lastschriftmandat) und der
+QR-Code `images/girocode-spende.svg` werden mit `tools/build_member_docs.py`
+erzeugt. Vereinsangaben (z. B. Gläubiger-ID, Beiträge, Spendenkonto) stehen oben
+im Skript. Nach einer Änderung neu erzeugen mit:
+
+    pip install reportlab
+    python3 tools/build_member_docs.py
