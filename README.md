@@ -98,7 +98,7 @@ im Skript. Nach einer Änderung neu erzeugen mit:
 
 Die Website selbst liegt bei GitHub Pages. Die beiden Formulare schicken ihre
 Daten an ein kleines PHP-Skript auf dem Strato-Webspace
-(`https://formular.kulturkreis-fbs.de/send.php`). Das Skript leitet die
+(`https://kulturkreis-friesoythe.de/send.php`). Das Skript leitet die
 Angaben per E-Mail an das Vereinspostfach weiter und speichert nichts.
 Die Dateien dafür liegen in [`server/formular/`](server/formular/). Sie werden
 **nicht** auf GitHub Pages veröffentlicht, sondern einmalig bei Strato hochgeladen.
@@ -110,18 +110,23 @@ Die Dateien dafür liegen in [`server/formular/`](server/formular/). Sie werden
 2. **Adressen prüfen:** In `server/formular/config.php` `sender` und
    `recipients` auf diese Adresse(n) setzen. Der Absender muss eine Adresse
    der eigenen Domain im Strato-Paket sein.
-3. **Subdomain anlegen:** Unter *Domains → Domainverwaltung* die Subdomain
-   `formular.kulturkreis-fbs.de` anlegen und als Ziel den Ordner `/formular`
-   auf dem Webspace einstellen. **Nicht** die Einstellungen der Hauptdomain
-   oder von `www` ändern – die zeigen weiter auf GitHub.
-4. **SSL aktivieren:** Unter *Sicherheit → SSL* ein Zertifikat für
-   `formular.kulturkreis-fbs.de` zuweisen. Ohne HTTPS blockieren Browser das
-   Absenden.
+3. **Domain zuordnen:** Unter *Domains → Domainverwaltung* die Domain
+   `kulturkreis-friesoythe.de` auf den Ordner `/formular` des Webspace zeigen
+   lassen (eine bisherige Weiterleitung entfernen). **Nicht**
+   `kulturkreis-fbs.de` oder `www` ändern – die zeigen weiter auf GitHub.
+   Die `.htaccess` leitet alle Aufrufe außer `send.php` auf
+   `www.kulturkreis-fbs.de` weiter, alte Links auf Unterseiten bleiben erhalten.
+4. **SSL aktivieren:** Unter *SSL verwalten* das inklusive SSL-Zertifikat der
+   Domain `kulturkreis-friesoythe.de` zuweisen. Ohne HTTPS blockieren Browser
+   das Absenden. (Subdomains wie `formular.…` deckt das inklusive Zertifikat
+   nicht ab, deshalb wird eine eigene Domain verwendet.)
 5. **Dateien hochladen:** Den Inhalt von `server/formular/` (`send.php`,
    `config.php`, `index.php`, `.htaccess`) per SFTP oder mit dem
    Strato-Dateimanager in den Ordner `/formular` laden.
 6. **PHP-Version:** Im Strato-Kundenbereich PHP 8.1 oder neuer einstellen.
-7. **Testen:** Auf der Website je einmal das Kontaktformular und den
+7. **Testen:** `https://kulturkreis-friesoythe.de/kontakt.html` aufrufen – es
+   muss auf `https://www.kulturkreis-fbs.de/kontakt.html` weiterleiten.
+   Dann auf der Website je einmal das Kontaktformular und den
    Mitgliedsantrag absenden. Es muss die Danke-Seite erscheinen und die
    E-Mail im Postfach ankommen. Mit „Antworten“ schreibt man direkt an die
    Person, die das Formular ausgefüllt hat.

@@ -1,7 +1,17 @@
-# Nur über HTTPS erreichbar
+# Diese Domain (kulturkreis-friesoythe.de) hat zwei Aufgaben:
+# 1. Sie nimmt die Formulare der Website entgegen (send.php).
+# 2. Alle anderen Aufrufe werden dauerhaft auf die Website weitergeleitet,
+#    alte Links auf Unterseiten bleiben dabei erhalten.
+
 RewriteEngine On
+
+# Formular-Empfänger: nur über HTTPS
 RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteRule ^send\.php$ https://%{HTTP_HOST}/send.php [R=301,L]
+RewriteRule ^send\.php$ - [L]
+
+# Alles andere: zur Website (Pfad bleibt erhalten)
+RewriteRule ^(.*)$ https://www.kulturkreis-fbs.de/$1 [R=301,L]
 
 # Keine Ordneransicht, Einstellungen nicht direkt abrufbar
 Options -Indexes
