@@ -93,3 +93,46 @@ im Skript. Nach einer Änderung neu erzeugen mit:
 
     pip install reportlab
     python3 tools/build_member_docs.py
+
+## Formulare (Kontakt und Mitgliedsantrag) über Strato
+
+Die Website selbst liegt bei GitHub Pages. Die beiden Formulare schicken ihre
+Daten an ein kleines PHP-Skript auf dem Strato-Webspace
+(`https://formular.kulturkreis-fbs.de/send.php`). Das Skript leitet die
+Angaben per E-Mail an das Vereinspostfach weiter und speichert nichts.
+Die Dateien dafür liegen in [`server/formular/`](server/formular/). Sie werden
+**nicht** auf GitHub Pages veröffentlicht, sondern einmalig bei Strato hochgeladen.
+
+### Einrichtung bei Strato (einmalig)
+
+1. **Postfach anlegen:** Im Strato-Kundenbereich unter *E-Mail* das Postfach
+   anlegen, an das die Formulare gehen sollen, z. B. `info@kulturkreis-fbs.de`.
+2. **Adressen prüfen:** In `server/formular/config.php` `sender` und
+   `recipients` auf diese Adresse(n) setzen. Der Absender muss eine Adresse
+   der eigenen Domain im Strato-Paket sein.
+3. **Subdomain anlegen:** Unter *Domains → Domainverwaltung* die Subdomain
+   `formular.kulturkreis-fbs.de` anlegen und als Ziel den Ordner `/formular`
+   auf dem Webspace einstellen. **Nicht** die Einstellungen der Hauptdomain
+   oder von `www` ändern – die zeigen weiter auf GitHub.
+4. **SSL aktivieren:** Unter *Sicherheit → SSL* ein Zertifikat für
+   `formular.kulturkreis-fbs.de` zuweisen. Ohne HTTPS blockieren Browser das
+   Absenden.
+5. **Dateien hochladen:** Den Inhalt von `server/formular/` (`send.php`,
+   `config.php`, `index.php`, `.htaccess`) per SFTP oder mit dem
+   Strato-Dateimanager in den Ordner `/formular` laden.
+6. **PHP-Version:** Im Strato-Kundenbereich PHP 8.1 oder neuer einstellen.
+7. **Testen:** Auf der Website je einmal das Kontaktformular und den
+   Mitgliedsantrag absenden. Es muss die Danke-Seite erscheinen und die
+   E-Mail im Postfach ankommen. Mit „Antworten“ schreibt man direkt an die
+   Person, die das Formular ausgefüllt hat.
+
+### Spam-Schutz
+
+- Ein für Menschen unsichtbares Feld (`_gotcha`) fängt einfache Bots ab.
+- Formulare, die weniger als 3 Sekunden nach dem Laden der Seite abgeschickt
+  werden, gelten als automatisiert (`min_seconds` in `config.php`).
+- Nur Absendungen von der eigenen Website werden angenommen
+  (`allowed_origins` in `config.php`).
+
+Bots bekommen in diesen Fällen trotzdem die Danke-Seite angezeigt, es wird
+aber keine E-Mail verschickt.

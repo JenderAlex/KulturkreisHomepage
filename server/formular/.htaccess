@@ -1,0 +1,10 @@
+# Nur über HTTPS erreichbar
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Keine Ordneransicht, Einstellungen nicht direkt abrufbar
+Options -Indexes
+<Files "config.php">
+  Require all denied
+</Files>

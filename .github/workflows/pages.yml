@@ -25,10 +25,16 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Collect website files
+        # server/ (Formular-Skript für Strato) und tools/ gehören nicht auf die Website
+        run: |
+          mkdir _site
+          tar --exclude=./.git --exclude=./.github --exclude=./server --exclude=./tools \
+              --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
       - name: Upload static files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
