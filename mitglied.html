@@ -29,7 +29,82 @@
     <p class="lead">Unterstützen Sie die Kultur in unserer Region und werden Sie Mitglied im Kulturkreis. Der Jahresbeitrag beträgt 30 € für eine Einzelmitgliedschaft und 40 € für eine Familienmitgliedschaft.</p>
     <section class="content-panel" aria-labelledby="mitgliedsantrag">
       <h2 id="mitgliedsantrag">Mitglied werden</h2>
-      <p>So einfach werden Sie Mitglied:</p>
+      <p>Sie können Ihren Mitgliedsantrag direkt hier online stellen oder unsere
+        <a href="#beitritt-papier">Beitrittserklärung auf Papier</a> nutzen.</p>
+      <p>Für den Einzug des Jahresbeitrags benötigen wir außerdem ein <strong>unterschriebenes
+        SEPA-Lastschriftmandat</strong>. Nach Ihrem Online-Antrag schicken wir es Ihnen zu.
+        Sie finden es auch auf Seite 2 unserer
+        <a href="./dokumente/beitrittserklaerung.pdf">Beitrittserklärung (PDF)</a>.
+        Ihre Bankverbindung geben Sie deshalb nicht online ein.</p>
+
+      <form class="contact-form" action="https://formular.kulturkreis-fbs.de/send.php" method="POST" accept-charset="UTF-8" data-timestamp>
+        <input type="hidden" name="formular" value="mitglied">
+        <input type="hidden" name="_t" value="">
+        <fieldset class="form-fieldset">
+          <legend>Art der Mitgliedschaft</legend>
+          <div class="form-field form-field--checkbox">
+            <input id="member-type-single" name="mitgliedschaft" type="radio" value="Einzelmitgliedschaft" required checked>
+            <label for="member-type-single">Einzelmitgliedschaft – 30 € pro Jahr</label>
+          </div>
+          <div class="form-field form-field--checkbox">
+            <input id="member-type-family" name="mitgliedschaft" type="radio" value="Familienmitgliedschaft">
+            <label for="member-type-family">Familienmitgliedschaft – 40 € pro Jahr</label>
+          </div>
+        </fieldset>
+        <fieldset class="form-fieldset">
+          <legend>Persönliche Angaben</legend>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="member-firstname">Vorname</label>
+              <input id="member-firstname" name="vorname" type="text" autocomplete="given-name" maxlength="100" required>
+            </div>
+            <div class="form-field">
+              <label for="member-lastname">Nachname</label>
+              <input id="member-lastname" name="nachname" type="text" autocomplete="family-name" maxlength="100" required>
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="member-street">Straße und Hausnummer</label>
+              <input id="member-street" name="strasse" type="text" autocomplete="street-address" maxlength="200" required>
+            </div>
+            <div class="form-field">
+              <label for="member-zip">PLZ</label>
+              <input id="member-zip" name="plz" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" title="Bitte eine fünfstellige Postleitzahl eingeben." required>
+            </div>
+            <div class="form-field">
+              <label for="member-city">Ort</label>
+              <input id="member-city" name="ort" type="text" autocomplete="address-level2" maxlength="100" required>
+            </div>
+            <div class="form-field">
+              <label for="member-email">E-Mail-Adresse</label>
+              <input id="member-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="form-field">
+              <label for="member-phone">Telefon</label>
+              <input id="member-phone" name="telefon" type="tel" autocomplete="tel" maxlength="50" required>
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="member-family">Bei Familienmitgliedschaft: weitere Personen im Haushalt <span class="form-field__optional">(Vor- und Nachname)</span></label>
+              <textarea id="member-family" name="familie" rows="3" maxlength="1000"></textarea>
+            </div>
+            <div class="form-field form-field--wide">
+              <label for="member-note">Anmerkungen <span class="form-field__optional">(optional)</span></label>
+              <textarea id="member-note" name="nachricht" rows="3" maxlength="2000"></textarea>
+            </div>
+          </div>
+        </fieldset>
+        <div class="form-field form-field--hidden" aria-hidden="true">
+          <label for="member-gotcha">Dieses Feld bitte leer lassen</label>
+          <input id="member-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="form-note">Ihre Angaben werden verschlüsselt an unseren Server in Deutschland übertragen
+          und per E-Mail an den Verein weitergeleitet. Mehr dazu in unseren
+          <a href="./datenschutz.html">Datenschutzhinweisen</a>.</p>
+        <button class="button" type="submit">Mitgliedsantrag absenden</button>
+      </form>
+    </section>
+
+    <section class="content-panel" aria-labelledby="beitritt-papier">
+      <h2 id="beitritt-papier">Lieber auf Papier?</h2>
       <ol>
         <li>Laden Sie unsere
           <a href="./dokumente/beitrittserklaerung.pdf">Beitrittserklärung mit SEPA-Lastschriftmandat (PDF)</a>
@@ -43,10 +118,10 @@
       </ol>
       <p><a class="button" href="./dokumente/beitrittserklaerung.pdf">Beitrittserklärung herunterladen (PDF)</a></p>
       <p class="form-note">Sie haben keinen Drucker? Rufen Sie uns an unter
-        <a href="tel:+494491928916">04491 928916</a> oder schreiben Sie an
-        <a href="mailto:buecherei@stmarienfriesoythe.de">buecherei@stmarienfriesoythe.de</a> –
+        <a href="tel:+494491928916">04491 928916</a> –
         wir schicken Ihnen die Unterlagen gerne per Post zu.</p>
     </section>
+
     <section class="content-panel" aria-labelledby="spenden">
       <h2 id="spenden">Kultur fördern – einfach spenden</h2>
       <p>Auch ohne Mitgliedschaft können Sie unsere Arbeit mit einer Spende unterstützen. Ihre Zuwendung hilft uns dabei, kulturelle Veranstaltungen in Friesoythe, Bösel und Saterland zu ermöglichen.</p>

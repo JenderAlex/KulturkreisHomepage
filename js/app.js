@@ -218,3 +218,9 @@ async function loadEvents() {
 }
 
 if (eventList) loadEvents();
+
+// Formulare: Ladezeitpunkt für den Spam-Schutz merken
+document.querySelectorAll("form[data-timestamp]").forEach((form) => {
+  const field = form.querySelector('input[name="_t"]');
+  if (field) field.value = String(Date.now());
+});
