@@ -166,3 +166,10 @@ noscript .event-message { margin-top: 1rem; }
 .event-card__media .event-card__soldout-badge { position: absolute; top: 1rem; left: 1rem; z-index: 1; margin: 0; }
 .event-card--soldout .event-card__image { filter: grayscale(.6); opacity: .85; }
 .event-card__status--soldout { background: #fdecea; color: #8c1d18; }
+
+/* SEPA-Mandat im Mitgliedsantrag */
+.sepa-block { display: grid; gap: 1.25rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); }
+.sepa-block[hidden] { display: none; }
+.sepa-mandate { font-size: .9rem; color: var(--muted); }
+.sepa-mandate p { margin: 0 0 .75rem; }
+.sepa-mandate p:last-child { margin-bottom: 0; }
