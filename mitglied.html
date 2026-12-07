@@ -31,11 +31,8 @@
       <h2 id="mitgliedsantrag">Mitglied werden</h2>
       <p>Sie können Ihren Mitgliedsantrag direkt hier online stellen oder unsere
         <a href="#beitritt-papier">Beitrittserklärung auf Papier</a> nutzen.</p>
-      <p>Für den Einzug des Jahresbeitrags benötigen wir außerdem ein <strong>unterschriebenes
-        SEPA-Lastschriftmandat</strong>. Nach Ihrem Online-Antrag schicken wir es Ihnen zu.
-        Sie finden es auch auf Seite 2 unserer
-        <a href="./dokumente/beitrittserklaerung.pdf">Beitrittserklärung (PDF)</a>.
-        Ihre Bankverbindung geben Sie deshalb nicht online ein.</p>
+      <p>Den Jahresbeitrag können Sie bequem per <strong>SEPA-Lastschrift</strong> zahlen –
+        das Mandat erteilen Sie direkt im Formular – oder selbst <strong>überweisen</strong>.</p>
 
       <form class="contact-form" action="https://kulturkreis-friesoythe.de/send.php" method="POST" accept-charset="UTF-8" data-timestamp>
         <input type="hidden" name="formular" value="mitglied">
@@ -92,6 +89,63 @@
             </div>
           </div>
         </fieldset>
+        <fieldset class="form-fieldset">
+          <legend>Zahlung des Jahresbeitrags</legend>
+          <div class="form-field form-field--checkbox">
+            <input id="member-pay-sepa" name="zahlungsweise" type="radio" value="SEPA-Lastschrift" required checked>
+            <label for="member-pay-sepa">Per SEPA-Lastschrift (empfohlen)</label>
+          </div>
+          <div class="form-field form-field--checkbox">
+            <input id="member-pay-transfer" name="zahlungsweise" type="radio" value="Überweisung">
+            <label for="member-pay-transfer">Ich überweise den Beitrag jährlich selbst</label>
+          </div>
+
+          <div class="sepa-block" data-sepa-block>
+            <div class="form-grid">
+              <div class="form-field form-field--wide">
+                <label for="member-account-holder">Kontoinhaberin / Kontoinhaber</label>
+                <input id="member-account-holder" name="kontoinhaber" type="text" autocomplete="name" maxlength="140" data-sepa-required required>
+              </div>
+              <div class="form-field form-field--wide">
+                <label for="member-iban">IBAN</label>
+                <input id="member-iban" name="iban" type="text" inputmode="text" autocomplete="off" maxlength="42"
+                       pattern="[A-Za-z]{2}[0-9]{2}[A-Za-z0-9 ]{11,38}" title="Bitte eine gültige IBAN eingeben, z. B. DE12 3456 7890 1234 5678 90."
+                       placeholder="DE00 0000 0000 0000 0000 00" data-sepa-required required>
+              </div>
+              <div class="form-field">
+                <label for="member-bic">BIC <span class="form-field__optional">(optional)</span></label>
+                <input id="member-bic" name="bic" type="text" autocomplete="off" maxlength="11">
+              </div>
+              <div class="form-field">
+                <label for="member-bank">Kreditinstitut <span class="form-field__optional">(optional)</span></label>
+                <input id="member-bank" name="bank" type="text" autocomplete="off" maxlength="100">
+              </div>
+            </div>
+
+            <div class="sepa-mandate">
+              <p><strong>SEPA-Lastschriftmandat</strong><br>
+                Zahlungsempfänger: Kulturkreis Bösel-Saterland-Friesoythe e. V., Franziskusplatz 2, 26169 Friesoythe<br>
+                Gläubiger-Identifikationsnummer: DE73ZZZ00000186544<br>
+                Mandatsreferenz: wird mit der Aufnahmebestätigung mitgeteilt<br>
+                Zahlungsart: wiederkehrende Zahlung (Jahresbeitrag)</p>
+              <p>Ich ermächtige den Kulturkreis Bösel-Saterland-Friesoythe e. V., Zahlungen von meinem Konto
+                mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die vom
+                Kulturkreis Bösel-Saterland-Friesoythe e. V. auf mein Konto gezogenen Lastschriften einzulösen.</p>
+              <p>Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung
+                des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten
+                Bedingungen.</p>
+            </div>
+            <div class="form-field form-field--checkbox">
+              <input id="member-sepa" name="sepa_mandat" type="checkbox" value="erteilt" data-sepa-required required>
+              <label for="member-sepa">Ich erteile hiermit das oben stehende SEPA-Lastschriftmandat.</label>
+            </div>
+          </div>
+
+          <p class="form-note" data-transfer-note hidden>Bitte überweisen Sie den Beitrag nach der
+            Aufnahmebestätigung auf unser Konto bei der Landessparkasse zu Oldenburg,
+            IBAN DE53 2805 0100 0084 4027 75, Verwendungszweck „Mitgliedsbeitrag“ und Ihr Name.</p>
+        </fieldset>
+
         <div class="form-field form-field--hidden" aria-hidden="true">
           <label for="member-gotcha">Dieses Feld bitte leer lassen</label>
           <input id="member-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">

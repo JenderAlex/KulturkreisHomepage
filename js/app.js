@@ -224,3 +224,22 @@ document.querySelectorAll("form[data-timestamp]").forEach((form) => {
   const field = form.querySelector('input[name="_t"]');
   if (field) field.value = String(Date.now());
 });
+
+// Mitgliedsantrag: SEPA-Felder nur bei Lastschrift anzeigen und verlangen
+document.querySelectorAll("[data-sepa-block]").forEach((block) => {
+  const form = block.closest("form");
+  if (!form) return;
+  const note = form.querySelector("[data-transfer-note]");
+  const update = () => {
+    const sepa = form.querySelector('input[name="zahlungsweise"]:checked')?.value !== "Überweisung";
+    block.hidden = !sepa;
+    if (note) note.hidden = sepa;
+    block.querySelectorAll("[data-sepa-required]").forEach((field) => {
+      field.required = sepa;
+    });
+  };
+  form.querySelectorAll('input[name="zahlungsweise"]').forEach((radio) => {
+    radio.addEventListener("change", update);
+  });
+  update();
+});
