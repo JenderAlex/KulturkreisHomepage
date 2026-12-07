@@ -134,10 +134,16 @@ Die Dateien dafür liegen in [`server/formular/`](server/formular/). Sie werden
 ### Spam-Schutz
 
 - Ein für Menschen unsichtbares Feld (`_gotcha`) fängt einfache Bots ab.
-- Formulare, die weniger als 3 Sekunden nach dem Laden der Seite abgeschickt
-  werden, gelten als automatisiert (`min_seconds` in `config.php`).
+- Der Browser setzt beim Laden der Seite per JavaScript einen Zeitstempel
+  (`_t`). Fehlt er, wurde das Formular vermutlich direkt von einem Programm
+  abgeschickt, und es wird abgelehnt. Formulare, die weniger als 3 Sekunden nach
+  dem Laden abgeschickt werden, gelten als automatisiert (`min_seconds` in
+  `config.php`).
+- Links und HTML (z. B. `http://`, `www.`, `<a href=…>`) sind in keinem Feld
+  erlaubt – das ist der häufigste Inhalt von Formular-Spam.
 - Nur Absendungen von der eigenen Website werden angenommen
   (`allowed_origins` in `config.php`).
 
-Bots bekommen in diesen Fällen trotzdem die Danke-Seite angezeigt, es wird
-aber keine E-Mail verschickt.
+Bei verstecktem Feld und zu schnellem Absenden zeigt das Skript trotzdem die
+Danke-Seite an, ohne E-Mail zu verschicken. In den anderen Fällen erscheint die
+Fehlerseite, die echte Besucher auf die möglichen Gründe hinweist.
