@@ -131,9 +131,18 @@ if (!from_allowed_origin($config['allowed_origins'])) {
 if (trim((string) ($_POST['_gotcha'] ?? '')) !== '') {
     go($siteUrl . $form['thanks']);
 }
+// Der Zeitstempel wird nur von einem echten Browser gesetzt (JavaScript).
+// Fehlt er, wurde das Formular vermutlich direkt von einem Programm abgeschickt.
 $loadedAt = (int) ($_POST['_t'] ?? 0);
-if ($loadedAt > 0 && (time() * 1000 - $loadedAt) < $config['min_seconds'] * 1000) {
+if ($loadedAt <= 0) {
+    go($siteUrl . '/formular-fehler.html');
+}
+$ageMs = time() * 1000 - $loadedAt;
+if ($ageMs < $config['min_seconds'] * 1000) {
     go($siteUrl . $form['thanks']);
+}
+if ($ageMs > 7 * 24 * 3600 * 1000) {
+    go($siteUrl . '/formular-fehler.html');
 }
 
 // Felder prüfen
@@ -177,6 +186,18 @@ foreach ($form['fields'] as $name => [$label, $required, $maxLength, $type]) {
         go($siteUrl . '/formular-fehler.html');
     }
     $values[$name] = $value;
+}
+
+// Spam-Schutz: Links und HTML sind in keinem Feld erlaubt.
+// (E-Mail-Adressen sind davon nicht betroffen.)
+$linkPattern = '~(https?://|www\.|<\s*a\b|href\s*=|\[url|\[link|\.(ru|cc|one|top|xyz|click|shop)\b)~i';
+foreach ($form['fields'] as $name => [, , , $type]) {
+    if ($type === 'email' || $values[$name] === '') {
+        continue;
+    }
+    if (preg_match($linkPattern, $values[$name])) {
+        go($siteUrl . '/formular-fehler.html');
+    }
 }
 
 // Mitgliedsantrag: Bei Lastschrift sind Kontodaten und Mandat Pflicht,
