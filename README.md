@@ -131,6 +131,18 @@ Die Dateien dafür liegen in [`server/formular/`](server/formular/). Sie werden
    E-Mail im Postfach ankommen. Mit „Antworten“ schreibt man direkt an die
    Person, die das Formular ausgefüllt hat.
 
+### Eingangsbestätigung
+
+Wer ein Formular abschickt, bekommt automatisch eine Bestätigung an die
+angegebene E-Mail-Adresse (abschaltbar mit `send_confirmation` in `config.php`):
+
+- **Kontaktformular:** kurzer Dank, ohne den Text der Nachricht – so kann das
+  Formular nicht missbraucht werden, um Werbung an fremde Adressen zu schicken.
+- **Mitgliedsantrag:** Zusammenfassung der Angaben; bei SEPA-Lastschrift eine
+  Kopie des Mandats mit gekürzter IBAN, bei Überweisung die Vereins-Bankverbindung.
+
+Antworten auf die Bestätigung gehen an `info@kulturkreis-fbs.de`.
+
 ### Spam-Schutz
 
 - Ein für Menschen unsichtbares Feld (`_gotcha`) fängt einfache Bots ab.

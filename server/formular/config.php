@@ -29,6 +29,9 @@ return [
         'mitglied' => 'info@kulturkreis-fbs.de',
     ],
 
+    // Eingangsbestätigung per E-Mail an die Person, die das Formular abschickt.
+    'send_confirmation' => true,
+
     // Spam-Schutz: Formulare, die schneller als in so vielen Sekunden nach dem
     // Laden der Seite abgeschickt werden, gelten als automatisiert.
     'min_seconds' => 3,

@@ -75,6 +75,14 @@ function format_iban(string $iban): string
     return trim(chunk_split($iban, 4, ' '));
 }
 
+/** Kürzt eine IBAN für Bestätigungen, z. B. "DE89 **** **** **** **30 00". */
+function mask_iban(string $iban): string
+{
+    $compact = str_replace(' ', '', $iban);
+    $masked = substr($compact, 0, 4) . str_repeat('*', max(0, strlen($compact) - 8)) . substr($compact, -4);
+    return format_iban($masked);
+}
+
 // Felddefinitionen: Name => [Beschriftung, Pflichtfeld, max. Länge, Art]
 $forms = [
     'kontakt' => [
@@ -282,4 +290,105 @@ $sent = mail(
     '-f' . $config['sender']
 );
 
-go($siteUrl . ($sent ? $form['thanks'] : '/formular-fehler.html'));
+if (!$sent) {
+    go($siteUrl . '/formular-fehler.html');
+}
+
+// ---------------------------------------------------------------------------
+// Eingangsbestätigung an die absendende Person
+//
+// Damit das Formular nicht missbraucht werden kann, um Werbung an fremde
+// Adressen zu schicken, wiederholt die Bestätigung keine frei eingegebenen
+// Nachrichten. Die IBAN wird gekürzt angezeigt.
+// ---------------------------------------------------------------------------
+if (!empty($config['send_confirmation'])) {
+    $verein = 'Kulturkreis Bösel-Saterland-Friesoythe e. V.';
+    $footer = "\n" . str_repeat('-', 40) . "\n"
+        . $verein . "\n"
+        . "Franziskusplatz 2, 26169 Friesoythe\n"
+        . "Telefon: 04491 928916\n"
+        . "E-Mail: " . $config['sender'] . "\n"
+        . $siteUrl . "\n\n"
+        . "Diese E-Mail wurde automatisch versandt, weil auf unserer Website ein Formular\n"
+        . "mit dieser E-Mail-Adresse abgeschickt wurde. Falls Sie das nicht waren, können\n"
+        . "Sie diese Nachricht ignorieren oder uns kurz Bescheid geben.\n"
+        . "Hinweise zum Datenschutz: " . $siteUrl . "/datenschutz.html\n";
+
+    if ($formName === 'kontakt') {
+        $confirmSubject = 'Ihre Nachricht an den Kulturkreis';
+        $confirmBody = "Guten Tag,\n\n"
+            . "vielen Dank für Ihre Nachricht über unsere Website. Sie ist am "
+            . $now->format('d.m.Y \u\m H:i') . " Uhr bei uns eingegangen.\n\n"
+            . "Wir melden uns so bald wie möglich bei Ihnen. Wenn Sie noch etwas ergänzen\n"
+            . "möchten, antworten Sie einfach auf diese E-Mail.\n\n"
+            . "Herzliche Grüße\n"
+            . "Ihr Kulturkreis Bösel-Saterland-Friesoythe\n"
+            . $footer;
+    } else {
+        $confirmSubject = 'Ihr Mitgliedsantrag beim Kulturkreis';
+        $summary = 'Art der Mitgliedschaft: ' . $values['mitgliedschaft'] . "\n"
+            . 'Name: ' . $values['vorname'] . ' ' . $values['nachname'] . "\n"
+            . 'Anschrift: ' . $values['strasse'] . ', ' . $values['plz'] . ' ' . $values['ort'] . "\n"
+            . 'Telefon: ' . $values['telefon'] . "\n"
+            . 'Zahlungsweise: ' . $values['zahlungsweise'] . "\n";
+
+        if ($values['zahlungsweise'] === 'SEPA-Lastschrift') {
+            $payment = "IHR SEPA-LASTSCHRIFTMANDAT\n"
+                . "Zahlungsempfänger: " . $verein . ", Franziskusplatz 2, 26169 Friesoythe\n"
+                . "Gläubiger-Identifikationsnummer: DE73ZZZ00000186544\n"
+                . "Mandatsreferenz: wird mit der Aufnahmebestätigung mitgeteilt\n"
+                . "Zahlungsart: wiederkehrende Zahlung (Jahresbeitrag)\n"
+                . 'Kontoinhaber/in: ' . $values['kontoinhaber'] . "\n"
+                . 'IBAN: ' . mask_iban($values['iban']) . "\n"
+                . 'Erteilt am: ' . $now->format('d.m.Y \u\m H:i') . " Uhr\n\n"
+                . "Ich ermächtige den " . $verein . ", Zahlungen von meinem Konto mittels\n"
+                . "Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die vom\n"
+                . $verein . " auf mein Konto gezogenen Lastschriften einzulösen.\n"
+                . "Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum,\n"
+                . "die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem\n"
+                . "Kreditinstitut vereinbarten Bedingungen.\n\n"
+                . "Bitte bewahren Sie diese E-Mail als Kopie Ihres Mandats auf. Vor dem ersten\n"
+                . "Einzug teilen wir Ihnen Mandatsreferenz, Betrag und Termin mit.\n";
+        } else {
+            $payment = "ÜBERWEISUNG DES JAHRESBEITRAGS\n"
+                . "Bitte überweisen Sie den Beitrag nach der Aufnahmebestätigung auf unser Konto:\n"
+                . "Kontoinhaber: " . $verein . "\n"
+                . "Kreditinstitut: Landessparkasse zu Oldenburg\n"
+                . "IBAN: DE53 2805 0100 0084 4027 75\n"
+                . "BIC: SLZODE22XXX\n"
+                . 'Verwendungszweck: Mitgliedsbeitrag ' . $values['vorname'] . ' ' . $values['nachname'] . "\n";
+        }
+
+        $confirmBody = "Guten Tag,\n\n"
+            . "vielen Dank für Ihren Mitgliedsantrag! Er ist am "
+            . $now->format('d.m.Y \u\m H:i') . " Uhr bei uns eingegangen.\n"
+            . "Wir prüfen ihn und schicken Ihnen eine Aufnahmebestätigung.\n\n"
+            . "Ihre Angaben im Überblick:\n"
+            . $summary . "\n"
+            . $payment . "\n"
+            . "Falls etwas nicht stimmt, antworten Sie einfach auf diese E-Mail.\n\n"
+            . "Herzliche Grüße\n"
+            . "Ihr Kulturkreis Bösel-Saterland-Friesoythe\n"
+            . $footer;
+    }
+
+    $confirmHeaders = [
+        'From: ' . header_text('Kulturkreis Bösel-Saterland-Friesoythe') . ' <' . $config['sender'] . '>',
+        'Reply-To: ' . $config['sender'],
+        'Auto-Submitted: auto-replied',
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
+    ];
+
+    // Klappt die Bestätigung nicht, ist der Antrag trotzdem bei uns angekommen.
+    @mail(
+        $values['email'],
+        header_text($confirmSubject),
+        $confirmBody,
+        implode("\r\n", $confirmHeaders),
+        '-f' . $config['sender']
+    );
+}
+
+go($siteUrl . $form['thanks']);
