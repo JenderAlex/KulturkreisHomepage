@@ -98,8 +98,8 @@
   "description": "Mozarts „Krönungsmesse“ & Händels „Zadok the Priest“. Nach dem umjubelten A-capella-Konzert unter der neuen Dirigentin Heidi Hoppe bringt der Motettenchor Friesoythe zum Jahresanfang 2027 ein abwechslungsreiches klassisches Konzert mit großem Orchester auf die Bühne.",
   "image": "images/Motettenchors2027.png",
   "category": "Konzert",
-  "presalePrice": "20",
-  "boxOfficePrice": "25",
+  "presalePrice": "20€",
+  "boxOfficePrice": "25€",
   "ticketUrl": "",
   "status": "Tickets im Vorverkauf bei der Buchhandlung Schepers in Friesoythe, der Buchhandlung Twerlep in Cloppenburg sowie an der Abendkasse erhältlich. Preise nicht angegeben.",
   "eventUrl": ""
